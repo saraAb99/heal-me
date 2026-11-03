@@ -10,4 +10,30 @@ Heal Me is a student mental health support application. It helps students access
 
 ## Development Setup
 
-Server setup and Docker build/run commands will be added once the server technology has been selected and tested.
+## Development Setup
+
+The Heal Me server is written in Java 21 and runs inside Docker.
+
+### Build the Docker Image
+
+Open a terminal in the `server` folder and run:
+
+```bash
+docker build -t heal-me-server .
+```
+
+### Run the Docker Container
+
+```bash
+docker run --name heal-me-container -p 8080:8080 heal-me-server
+```
+
+### Test the Server
+
+Open `http://localhost:8080` in a browser.
+
+Expected response: `Heal Me Server is running!`
+
+### Stop the Container
+
+Press `Ctrl + C` in the terminal running the server.
