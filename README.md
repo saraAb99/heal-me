@@ -1,14 +1,12 @@
-# Heal Me
+Heal Me
 
-Heal Me is a student mental health support application. It helps students access wellbeing resources and book therapy appointments.
+Heal Me is a  mental health support application for the university student, It helps students book an appointments with a therapist and have access to  wellbeing resources .
 
 ## Project Structure
 
 - `client/` — User interface files.
 - `server/` — Server and API files.
 - `docs/` — Project documentation and architecture diagram.
-
-## Development Setup
 
 ## Development Setup
 
