@@ -35,3 +35,10 @@ Expected response: `Heal Me Server is running!`
 ### Stop the Container
 
 Press `Ctrl + C` in the terminal running the server.
+
+Branching policy:
+-	The “Main” branch is the default copy, and direct commits should be avoided 
+-	Each change will be in separated branch 
+-	Pull request must be explained 
+-	At least one member must review the pull request before merging 
+
