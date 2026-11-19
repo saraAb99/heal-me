@@ -9,7 +9,7 @@ public class HealMeServer {
         );
 
         server.createContext("/", exchange -> {
-            String message = "Heal Me Server is running!";
+            String message = "Heal Me Server is running fine";
             byte[] response = message.getBytes(StandardCharsets.UTF_8);
 
             exchange.sendResponseHeaders(200, response.length);
