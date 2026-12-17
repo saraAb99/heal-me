@@ -10,11 +10,11 @@ reading this file will help the team member to reproduce the local deployment an
 -Deployment:
 
 step 1:test the project : mvn clean test
-step 2:Biuld the Docker image  : docker build -t healme-server:v2 .
-step 3:Run the container : docker run -d --name healme-v2 -p 127.0.0.1:8087:8087 healme-server:v2
+step 2:Biuld the Docker image  : docker build -t heal-me-server:v3 .
+step 3:Run the container : docker run -d --name healme-v3 -p 127.0.0.1:8087:8087 heal-me-server:v3
 step 4: verify the server :
 docker ps
-docker logs healme-v2
+docker logs healme-v3
 
 result : the container run smoothly and the server listning on port 8087.
 
@@ -28,14 +28,15 @@ starting the javaFX client : mvn javafx:run
 use :
 "docker ps"
 *To make sure that the container is operating correctly.
-"docker logs healme-v2"
+"docker logs healme-v3"
 *to identify the server errors.
-"docker stats --no-stream healme-v2"
+"docker stats --no-stream healme-v3"
 *to  monitor the CPU and the memory usage.
 
 -Recovery:
 in case the server stops use:
-docker start healme-v2
+docker stop healme-v3
+docker start healme-v3
 docker ps
 
 This will restart the server without recreating it.
