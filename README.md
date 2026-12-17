@@ -1,37 +1,41 @@
-Heal Me
+# HealMe3
 
-Heal Me is a  mental health support application for the university student, It helps students book an appointments with a therapist and have access to  wellbeing resources .
+HealMe3 helps university students book appointments with a therapist and find wellbeing resources.
 
-## Project Structure
+## Project structure
 
-- `client/` — User interface files.
-- `server/` — Server and API files.
-- `docs/` — Project documentation and architecture diagram.
+- [docs/healme3.zip](docs/healme3.zip) contains the JavaFX client, Java server, tests and Dockerfile for HealMe3.
+- [docs/runbook.md](docs/runbook.md) covers deployment, monitoring and recovery.
+- The top-level `client/` and `server/` folders belong to the earlier prototype.
 
-## Development Setup
+## Development setup
 
-The Heal Me server is written in Java 21 and runs inside Docker.
+The HealMe3 server is written in Java 21 and runs inside Docker.
 
-### Build the Docker Image
+Start Docker Desktop and make sure port 8087 is free. Extract `docs/healme3.zip` and open a terminal in the extracted `HealMe` folder containing both `pom.xml` and `Dockerfile`.
 
-Open a terminal in the `server` folder and run:
-
-```bash
-docker build -t heal-me-server .
-```
-
-### Run the Docker Container
+### Build and run the server
 
 ```bash
-docker run --name heal-me-container -p 8080:8080 heal-me-server
+docker build -t heal-me-server:v3 .
+docker run -d --name healme-v3 -p 127.0.0.1:8087:8087 heal-me-server:v3
 ```
 
-### Test the Server
+### Check the server
 
-Open `http://localhost:8080` in a browser.
+```bash
+docker ps
+docker logs healme-v3
+```
 
-Expected response: `Heal Me Server is running!`
+Check that `healme-v3` is running and the logs show `Heal Me server listening on 127.0.0.1:8087`.
 
-### Stop the Container
+To try the app, install JDK 21 and Maven on your computer. With the container running, start the JavaFX client from the same folder.
 
-Press `Ctrl + C` in the terminal running the server.
+```bash
+mvn javafx:run
+```
+
+### Stop and restart the server
+
+Stop the container with `docker stop healme-v3`. To run it again, use `docker start healme-v3`. Removing the container also removes the SQLite database stored inside it.
