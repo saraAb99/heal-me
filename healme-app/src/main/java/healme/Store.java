@@ -160,10 +160,7 @@ public class Store implements AutoCloseable {
         if (date == null || date.isBefore(java.time.LocalDate.now()))
             throw new IllegalArgumentException("Choose today or a future date");
 
-        if (time == null)
-            throw new IllegalArgumentException("Invalid slot");
-
-        if (!Set.of("10:00", "14:00", "15:30").contains(time))
+        if (time == null || !Set.of("10:00", "14:00", "15:30").contains(time))
             throw new IllegalArgumentException("Invalid slot");
 
         String slot = date + " " + time;
